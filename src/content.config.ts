@@ -66,8 +66,9 @@ const research = defineCollection({
 const publications = defineCollection({
   loader: file('src/data/publications.yaml'),
   schema: z.object({
-    title: text,
-    venue: text,
+    // A single title, or { pt, en } when the work was published in both languages.
+    title: z.union([text, localised]),
+    venue: z.union([text, localised]),
     edition: localised.optional(),
     volume: text.optional(),
     pages: text.optional(),

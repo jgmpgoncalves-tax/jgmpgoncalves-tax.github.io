@@ -11,6 +11,8 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = UI[locale];
 const groups = await getPublicationsByYear();
+// Title and venue are either one string or a { pt, en } pair.
+const pick = (v: string | Record<Locale, string>) => (typeof v === 'string' ? v : v[locale]);
 ---
 <Page
   locale={locale}
@@ -29,12 +31,12 @@ const groups = await getPublicationsByYear();
       <ul class="pub-list">
         {items.map(({ data: p }) => (
           <li>
-            <p class="pub-title" lang="en">
-              {p.url ? <a href={p.url}>{p.title}</a> : p.title}
+            <p class="pub-title" lang={typeof p.title === 'string' ? 'en' : locale}>
+              {p.url ? <a href={p.url}>{pick(p.title)}</a> : pick(p.title)}
               {!p.url && p.todo?.includes('url') && <> <Todo what="link" /></>}
             </p>
             <p class="pub-meta">
-              <i>{p.venue}</i>
+              <i>{pick(p.venue)}</i>
               {p.edition && <>, {p.edition[locale]}</>}
               {p.volume && <>, <i>{p.volume}</i></>}
               {p.pages && <>, pp. {p.pages}</>}

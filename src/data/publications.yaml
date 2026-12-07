@@ -1,6 +1,16 @@
 # Publications. Order does not matter: they are sorted by date and grouped by year.
 # Titles exactly as published. `date`: "YYYY", "YYYY-MM" or "YYYY-MM-DD".
+# `title` and `venue` may be { pt: ..., en: ... } when the work exists in both languages.
 # Without `url` the title is not linked. `todo` lists missing data shown as a visible TODO.
+- id: blacklists-ibdt-2026
+  title:
+    pt: "As Blacklists Enquanto Instrumento de Dissuasão da Fraude e Evasão Fiscal em Portugal: Uma Revisão Metodológica"
+    en: "Blacklists as a Tool for Deterring Tax Fraud and Tax Evasion in Portugal: A Methodological Review"
+  venue:
+    pt: Anais do XI Congresso Brasileiro de Direito Tributário Internacional (IBDT)
+    en: Proceedings of the XI Brazilian Congress of International Tax Law (IBDT)
+  date: "2026-09"
+
 - id: poem-ruling-26078
   title: "Portugal and P.O.E.M.: The Road not Taken? Reflections on Ruling no. 26078"
   venue: Nova Tax Practitioners Column
